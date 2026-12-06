@@ -1,0 +1,42 @@
+/*
+ * ALBOR Base — global rules theme.json cannot express.
+ * Uses only theme.json presets and --wp--custom--albor--* properties (see docs/architecture/customization-contract.md).
+ * Child themes override the tokens in their theme.json rather than these selectors.
+ */
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+	outline: var(--wp--custom--albor--focus-width) solid var(--wp--custom--albor--focus-color);
+	outline-offset: 2px;
+}
+
+:where(.wp-element-button, .wp-block-button__link) {
+	transition: background-color var(--wp--custom--albor--transition), color var(--wp--custom--albor--transition);
+}
+
+.albor-header {
+	background: var(--wp--custom--albor--header--background);
+	border-bottom: var(--wp--custom--albor--border-width) solid var(--wp--custom--albor--border-color);
+}
+
+/* Icon-only header search: a quiet control, not a primary CTA. */
+.albor-header__search .wp-block-search__button {
+	background: transparent;
+	border: 0;
+	color: inherit;
+	padding: 0.25rem;
+}
+
+.albor-footer {
+	border-top: var(--wp--custom--albor--border-width) solid var(--wp--custom--albor--border-color);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		scroll-behavior: auto !important;
+		transition-duration: 0.01ms !important;
+	}
+}

@@ -1,0 +1,15 @@
+/* Client-specific styles. Load after ALBOR Base ('albor' handle). */
+
+.client-hero__eyebrow {
+	letter-spacing: 0.3em;
+	text-transform: uppercase;
+}
+
+/* Example client interaction: subtle image lift on product cards. */
+.wc-block-product .wc-block-components-product-image img {
+	transition: transform var(--wp--custom--albor--transition);
+}
+
+.wc-block-product:hover .wc-block-components-product-image img {
+	transform: scale(1.03);
+}

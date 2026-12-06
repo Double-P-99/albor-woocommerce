@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<ruleset name="ALBOR">
+	<description>WordPress Coding Standards for ALBOR Base, the client starter and dev scripts.</description>
+
+	<file>theme</file>
+	<file>examples/albor-client-starter</file>
+	<file>scripts</file>
+
+	<arg name="extensions" value="php"/>
+	<arg value="sp"/>
+	<arg name="colors"/>
+
+	<config name="testVersion" value="8.1-"/>
+	<config name="minimum_wp_version" value="7.0"/>
+
+	<rule ref="WordPress"/>
+	<rule ref="PHPCompatibilityWP"/>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="albor"/>
+				<element value="albor-client-starter"/>
+			</property>
+		</properties>
+	</rule>
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="albor"/>
+			</property>
+		</properties>
+	</rule>
+	<!-- Dev scripts are WP-CLI tools, not theme code. -->
+	<rule ref="WordPress.Files.FileName.InvalidClassFileName">
+		<exclude-pattern>scripts/*</exclude-pattern>
+	</rule>
+</ruleset>

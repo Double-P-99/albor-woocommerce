@@ -1,0 +1,114 @@
+# Copyright (C) 2026 
+# This file is distributed under the GNU General Public License v2 or later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-06T22:42:14+00:00\n"
+"Project-Id-Version: ALBOR Client Starter 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/albor-client-starter\n"
+"X-Domain: albor-client-starter\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Theme Name of the theme
+#: style.css:2
+msgid "ALBOR Client Starter"
+msgstr ""
+
+#. Description of the theme
+#: style.css:3
+msgid "Example child theme showing how a bespoke client storefront is built on ALBOR Base without modifying it."
+msgstr ""
+
+#: patterns/header.php:3
+msgctxt "Pattern title"
+msgid "Client header (centred)"
+msgstr ""
+
+#: patterns/header.php:17
+msgid "Search products"
+msgstr ""
+
+#: patterns/header.php:17
+msgid "Search"
+msgstr ""
+
+#: patterns/header.php:27
+msgctxt "navigation landmark label"
+msgid "Main"
+msgstr ""
+
+#: patterns/hero.php:3
+msgctxt "Pattern title"
+msgid "Client hero (split)"
+msgstr ""
+
+#: patterns/hero.php:6
+msgctxt "Pattern description"
+msgid "Two-column editorial hero with eyebrow, display heading and call to action."
+msgstr ""
+
+#: patterns/hero.php:17
+msgid "The autumn edit"
+msgstr ""
+
+#: patterns/hero.php:20
+msgid "Quiet luxury, made by hand"
+msgstr ""
+
+#: patterns/hero.php:23
+msgid "This hero is a client-specific pattern from the child theme. ALBOR Base is untouched."
+msgstr ""
+
+#: patterns/hero.php:28
+msgid "Discover the collection"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Base"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Base alt"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Contrast"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Contrast muted"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Border"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Sale"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Accent"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Body"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Display"
+msgstr ""

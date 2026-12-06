@@ -1,0 +1,14 @@
+node_modules/
+vendor/
+dist/
+test-results/
+playwright-report/
+blob-report/
+.wp-env.override.json
+.env
+*.log
+.claude/settings.local.json
+logs/*
+!logs/.gitkeep
+test-results-*/
+playwright-report-*/

@@ -1,0 +1,30 @@
+{
+	"name": "albor-woocommerce",
+	"version": "0.1.0",
+	"private": true,
+	"description": "ALBOR — premium WooCommerce block theme (development repository).",
+	"license": "GPL-2.0-or-later",
+	"engines": {
+		"node": ">=22.13.0"
+	},
+	"scripts": {
+		"env:start": "wp-env start && wp-env run cli wp theme activate albor",
+		"env:stop": "wp-env stop",
+		"env:status": "wp-env status",
+		"env:logs": "node -e \"const f='logs/debug.log',fs=require('fs'),nl=String.fromCharCode(10);console.log(fs.existsSync(f)&&fs.statSync(f).size?fs.readFileSync(f,'utf8').trimEnd().split(nl).slice(-100).join(nl):'No PHP errors logged.')\"",
+		"env:destroy": "wp-env destroy",
+		"wp": "wp-env run cli wp",
+		"demo:init": "wp-env run cli wp eval-file wp-content/albor-dev/scripts/demo-init.php",
+		"lint": "npm run lint:php",
+		"lint:php": "wp-env run cli --env-cwd=wp-content/albor-dev composer lint",
+		"composer": "wp-env run cli --env-cwd=wp-content/albor-dev composer",
+		"test:e2e": "node scripts/e2e.mjs",
+		"test": "npm run lint && npm run test:e2e",
+		"package": "node scripts/package.mjs theme albor && node scripts/package.mjs examples/albor-client-starter albor-client-starter"
+	},
+	"devDependencies": {
+		"@playwright/test": "1.65.2",
+		"@wordpress/env": "12.3.0",
+		"adm-zip": "0.6.1"
+	}
+}
