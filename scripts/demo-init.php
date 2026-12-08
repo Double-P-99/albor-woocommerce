@@ -76,36 +76,6 @@ function albor_demo_page( $slug, $title, $content ) {
 albor_demo_page( 'about', 'About', "<!-- wp:paragraph -->\n<p>This is a sample About page for the ALBOR demo store. All content is placeholder text.</p>\n<!-- /wp:paragraph -->" );
 albor_demo_page( 'contact', 'Contact', "<!-- wp:paragraph -->\n<p>This is a sample Contact page. Replace it with your store's contact details.</p>\n<!-- /wp:paragraph -->" );
 
-/* Main navigation: the Navigation block falls back to the most recent wp_navigation post. */
-if ( ! get_posts(
-	array(
-		'post_type'   => 'wp_navigation',
-		'name'        => 'albor-main',
-		'post_status' => 'any',
-		'numberposts' => 1,
-	)
-) ) {
-	$albor_links = '';
-	foreach ( array( wc_get_page_id( 'shop' ), get_page_by_path( 'about' )->ID, get_page_by_path( 'contact' )->ID ) as $albor_id ) {
-		$albor_links .= sprintf(
-			'<!-- wp:navigation-link {"label":"%s","type":"page","id":%d,"url":"%s","kind":"post-type"} /-->',
-			esc_attr( get_the_title( $albor_id ) ),
-			$albor_id,
-			esc_url( get_permalink( $albor_id ) )
-		);
-	}
-	wp_insert_post(
-		array(
-			'post_type'    => 'wp_navigation',
-			'post_status'  => 'publish',
-			'post_name'    => 'albor-main',
-			'post_title'   => 'Main',
-			'post_content' => $albor_links,
-		)
-	);
-	WP_CLI::log( 'Navigation: Main' );
-}
-
 /**
  * Get or create a product category.
  *
@@ -295,6 +265,65 @@ function albor_demo_products() {
 	}
 }
 albor_demo_products();
+
+/**
+ * Main navigation. The Navigation block falls back to the most recent wp_navigation post.
+ * Includes one submenu (product categories) so E2E can cover dropdowns. Idempotent: the post is
+ * created once, and the submenu is appended to an existing post that lacks one.
+ */
+function albor_demo_navigation() {
+	$nav = get_posts(
+		array(
+			'post_type'   => 'wp_navigation',
+			'name'        => 'albor-main',
+			'post_status' => 'any',
+			'numberposts' => 1,
+		)
+	);
+	if ( $nav && str_contains( $nav[0]->post_content, 'wp:navigation-submenu' ) ) {
+		return;
+	}
+
+	$link = '<!-- wp:navigation-link {"label":"%s","type":"%s","id":%d,"url":"%s","kind":"%s"} /-->';
+	$sub  = '';
+	foreach ( array( 'Apparel', 'Accessories', 'Home' ) as $name ) {
+		$term = get_term_by( 'name', $name, 'product_cat' );
+		$sub .= sprintf( $link, esc_attr( $term->name ), 'product_cat', $term->term_id, esc_url( get_term_link( $term ) ), 'taxonomy' );
+	}
+	$submenu = sprintf(
+		'<!-- wp:navigation-submenu {"label":"Collections","url":"%s","kind":"custom"} -->%s<!-- /wp:navigation-submenu -->',
+		esc_url( wc_get_page_permalink( 'shop' ) ),
+		$sub
+	);
+
+	if ( $nav ) {
+		wp_update_post(
+			array(
+				'ID'           => $nav[0]->ID,
+				'post_content' => $nav[0]->post_content . $submenu,
+			)
+		);
+		WP_CLI::log( 'Navigation: added Collections submenu' );
+		return;
+	}
+
+	$links = '';
+	foreach ( array( wc_get_page_id( 'shop' ), get_page_by_path( 'about' )->ID, get_page_by_path( 'contact' )->ID ) as $id ) {
+		$links .= sprintf( $link, esc_attr( get_the_title( $id ) ), 'page', $id, esc_url( get_permalink( $id ) ), 'post-type' );
+	}
+	wp_insert_post(
+		array(
+			'post_type'    => 'wp_navigation',
+			'post_status'  => 'publish',
+			'post_name'    => 'albor-main',
+			'post_title'   => 'Main',
+			'post_content' => $links . $submenu,
+		)
+	);
+	WP_CLI::log( 'Navigation: Main' );
+}
+
+albor_demo_navigation();
 
 flush_rewrite_rules();
 WP_CLI::success( 'ALBOR demo data ready.' );

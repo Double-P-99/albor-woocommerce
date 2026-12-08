@@ -36,15 +36,26 @@ npm run test:e2e       # parent + child E2E
 | `npm run env:destroy` | Delete containers **and the local database** |
 | `npm run wp -- <args>` | WP-CLI, e.g. `npm run wp -- theme activate albor-client-starter` |
 | `npm run demo:init` | Idempotent demo seed (refuses to run outside local/development) |
-| `npm run lint` | PHPCS (WPCS + PHPCompatibility) on both themes and scripts |
+| `npm run lint` | `lint:php` then `lint:css` |
+| `npm run lint:php` | PHPCS (WPCS + PHPCompatibility) on both themes and scripts |
+| `npm run lint:css` | stylelint on `theme/assets/css/` and the client starter's CSS |
 | `npm run composer -- <args>` | Composer inside the container |
-| `npm run test:e2e` | Playwright against `albor`, then `albor-client-starter`; restores `albor`; **fails if PHP logged any error during the run** |
+| `npm run test:e2e` | Playwright against `albor`, then `albor-client-starter`; restores `albor`; **fails if PHP logged any error during the run**. Includes the axe WCAG scan and viewports 375/768/1024/1440 (ADR 0009) |
 | `npx playwright test` | Playwright against whatever theme is active (no theme switching) |
+| `npx playwright test tests/e2e/a11y.spec.ts --project=desktop-1440` | Only the axe scan, one viewport, active theme |
 | `npm run package` | `dist/albor-<v>.zip` and `dist/albor-client-starter-<v>.zip`, with structure checks |
 
 ## Debugging
 
 `WP_DEBUG` is on and `WP_DEBUG_DISPLAY` is off, so errors go to `logs/debug.log` (`WP_DEBUG_LOG` points into the repo mount), not the page. An absent or empty file means no PHP errors were logged.
+
+## Pattern cache
+
+`.wp-env.json` sets `WP_DEVELOPMENT_MODE` to `theme` (local env only, never in a shipped theme). WordPress then skips the theme pattern cache, so a new file in `patterns/` renders immediately. Without it (for example on a staging site), clear the cache after adding a pattern file:
+
+```sh
+npm run wp -- eval 'wp_get_theme()->delete_pattern_cache();'
+```
 
 ## Known environment quirks
 

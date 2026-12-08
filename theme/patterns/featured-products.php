@@ -2,7 +2,7 @@
 /**
  * Title: Featured products
  * Slug: albor/featured-products
- * Categories: woocommerce
+ * Categories: woo-commerce
  * Description: A heading and a grid of the latest products.
  *
  * @package Albor

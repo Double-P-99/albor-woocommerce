@@ -12,3 +12,6 @@ logs/*
 !logs/.gitkeep
 test-results-*/
 playwright-report-*/
+
+# Local Playwright MCP captures (may contain third-party sites)
+.playwright-mcp/

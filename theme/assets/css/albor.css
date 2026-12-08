@@ -18,16 +18,76 @@
 	border-bottom: var(--wp--custom--albor--border-width) solid var(--wp--custom--albor--border-color);
 }
 
-/* Icon-only header search: a quiet control, not a primary CTA. */
+/* Long words in large headings must not overflow narrow screens. */
+:where(h1, h2, h3, .wp-block-site-title) {
+	overflow-wrap: break-word;
+}
+
+/* Icon-only header search: a quiet control, not a primary CTA. Sized and centred like the WooCommerce icons. */
 .albor-header__search .wp-block-search__button {
+	align-items: center;
 	background: transparent;
 	border: 0;
 	color: inherit;
-	padding: 0.25rem;
+	justify-content: center;
+	padding: 0.5rem;
+}
+
+/* Dropdowns follow the header tokens instead of core's hardcoded white. */
+.albor-header .wp-block-navigation:not(.has-background) .wp-block-navigation__submenu-container {
+	background-color: var(--wp--custom--albor--header--background);
+	border: var(--wp--custom--albor--border-width) solid var(--wp--custom--albor--border-color);
+	color: inherit;
+}
+
+/* Sticky header (block style "albor-sticky" on the header Group): the enclosing template part sticks. */
+.wp-block-template-part:has(> .is-style-albor-sticky) {
+	position: sticky;
+	top: var(--wp-admin--admin-bar--height, 0);
+	z-index: 10;
+}
+
+@media (width <= 600px) {
+	.wp-block-template-part:has(> .is-style-albor-sticky) {
+		top: 0; /* The admin bar scrolls away on small screens. */
+	}
+}
+
+/* Media & Text without an image: show a deliberate placeholder block instead of a blank or collapsed slot. */
+.wp-block-media-text__media:empty {
+	background-color: var(--wp--preset--color--border);
+	min-height: 20rem;
 }
 
 .albor-footer {
 	border-top: var(--wp--custom--albor--border-width) solid var(--wp--custom--albor--border-color);
+}
+
+/* Social icons follow the text colour instead of brand colours, unless an icon colour is chosen. */
+.albor-footer__social.is-style-logos-only:not(.has-icon-color) .wp-social-link {
+	color: currentcolor;
+}
+
+/*
+ * WooCommerce mini-cart drawer: while closed (aria-hidden) its controls must not be tabbable.
+ * Visibility switches off after the 0.3s slide-out; opening is instant.
+ */
+.wc-block-mini-cart__drawer[aria-hidden="true"] {
+	transition: transform 0.3s, visibility 0s 0.3s;
+	visibility: hidden;
+}
+
+/*
+ * Disabled buttons (e.g. add to cart before a variation is chosen). WooCommerce dims them with opacity,
+ * which fails text contrast while they stay focusable. Use an outline style that keeps AA instead.
+ */
+.woocommerce .button.wp-element-button:is(.disabled, :disabled),
+.woocommerce .button.wp-element-button:is(.disabled, :disabled):hover {
+	background-color: var(--wp--preset--color--base);
+	border-color: var(--wp--preset--color--contrast-2);
+	color: var(--wp--preset--color--contrast-2);
+	cursor: not-allowed;
+	opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {

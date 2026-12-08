@@ -8,9 +8,9 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-06T22:42:13+00:00\n"
-"Project-Id-Version: ALBOR 0.1.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/theme\n"
+"POT-Creation-Date: 2026-12-07T03:04:36+00:00\n"
+"Project-Id-Version: ALBOR 0.2.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/albor\n"
 "X-Domain: albor\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
@@ -22,6 +22,43 @@ msgstr ""
 #. Description of the theme
 #: style.css:3
 msgid "A minimalist, editorial block theme for WooCommerce stores."
+msgstr ""
+
+#: functions.php:47
+msgid "Sticky header"
+msgstr ""
+
+#: patterns/announcement-bar.php:3
+msgctxt "Pattern title"
+msgid "Announcement bar"
+msgstr ""
+
+#: patterns/announcement-bar.php:7
+msgctxt "Pattern description"
+msgid "Full-width strip for a short store message. Delete it from the header in the Site Editor if you do not need it."
+msgstr ""
+
+#: patterns/announcement-bar.php:16
+msgid "New arrivals are in."
+msgstr ""
+
+#: patterns/announcement-bar.php:16
+#: patterns/image-banner.php:24
+msgid "Shop now"
+msgstr ""
+
+#: patterns/collection-list.php:3
+msgctxt "Pattern title"
+msgid "Collection list"
+msgstr ""
+
+#: patterns/collection-list.php:7
+msgctxt "Pattern description"
+msgid "A heading and a grid of top-level product categories, each linking to its archive."
+msgstr ""
+
+#: patterns/collection-list.php:16
+msgid "Shop by category"
 msgstr ""
 
 #: patterns/featured-products.php:3
@@ -43,13 +80,66 @@ msgctxt "Pattern title"
 msgid "Footer"
 msgstr ""
 
-#: patterns/footer.php:23
+#: patterns/footer.php:31
+msgid "Shop"
+msgstr ""
+
+#: patterns/footer.php:33
 msgctxt "navigation landmark label"
-msgid "Footer"
+msgid "Shop"
+msgstr ""
+
+#: patterns/footer.php:34
+msgid "All products"
+msgstr ""
+
+#: patterns/footer.php:35
+msgid "New arrivals"
+msgstr ""
+
+#: patterns/footer.php:43
+msgid "Customer care"
+msgstr ""
+
+#: patterns/footer.php:45
+msgctxt "navigation landmark label"
+msgid "Customer care"
+msgstr ""
+
+#: patterns/footer.php:47
+msgid "My account"
+msgstr ""
+
+#: patterns/footer.php:48
+msgid "Cart"
+msgstr ""
+
+#: patterns/footer.php:51
+msgid "Privacy policy"
+msgstr ""
+
+#: patterns/footer.php:60
+msgid "Contact"
+msgstr ""
+
+#: patterns/footer.php:63
+msgid "Add your email address, phone number or opening hours here."
+msgstr ""
+
+#: patterns/footer.php:78
+msgid "Newsletter"
+msgstr ""
+
+#: patterns/footer.php:81
+msgid "News about new arrivals and offers. Link this button to the sign-up page of your newsletter service."
+msgstr ""
+
+#: patterns/footer.php:86
+msgid "Subscribe"
 msgstr ""
 
 #. translators: 1: WordPress (linked), 2: WooCommerce (linked).
-#: patterns/footer.php:30
+#: patterns/footer.php:99
 #, php-format
 msgid "Powered by %1$s & %2$s"
 msgstr ""
@@ -59,16 +149,16 @@ msgctxt "Pattern title"
 msgid "Header"
 msgstr ""
 
-#: patterns/header.php:18
+#: patterns/header.php:24
 msgctxt "navigation landmark label"
 msgid "Main"
 msgstr ""
 
-#: patterns/header.php:21
+#: patterns/header.php:27
 msgid "Search products"
 msgstr ""
 
-#: patterns/header.php:21
+#: patterns/header.php:27
 msgid "Search"
 msgstr ""
 
@@ -91,7 +181,86 @@ msgid "A small collection of pieces made to last. Replace this text with your ow
 msgstr ""
 
 #: patterns/hero.php:23
+#: patterns/rich-text.php:24
 msgid "Shop all"
+msgstr ""
+
+#: patterns/image-banner.php:3
+msgctxt "Pattern title"
+msgid "Image banner"
+msgstr ""
+
+#: patterns/image-banner.php:7
+msgctxt "Pattern description"
+msgid "Full-width cover with a heading, text and a call to action. Add your own image; the solid overlay stands in until you do."
+msgstr ""
+
+#: patterns/image-banner.php:16
+msgid "Made for everyday use"
+msgstr ""
+
+#: patterns/image-banner.php:19
+msgid "Replace the overlay with your own image and tell customers what this collection is about."
+msgstr ""
+
+#: patterns/image-text.php:3
+msgctxt "Pattern title"
+msgid "Image with text"
+msgstr ""
+
+#: patterns/image-text.php:7
+msgctxt "Pattern description"
+msgid "An image beside a heading, text and a call to action. Add your own image and switch the image side from the toolbar."
+msgstr ""
+
+#: patterns/image-text.php:18
+msgid "Our story"
+msgstr ""
+
+#: patterns/image-text.php:21
+msgid "Pair an image with a short story about your products, your process or the people behind them."
+msgstr ""
+
+#: patterns/image-text.php:26
+msgid "Learn more"
+msgstr ""
+
+#: patterns/multicolumn.php:3
+msgctxt "Pattern title"
+msgid "Multicolumn"
+msgstr ""
+
+#: patterns/multicolumn.php:7
+msgctxt "Pattern description"
+msgid "A heading and three columns of text. Add an image or icon above any column heading. Columns stack on small screens."
+msgstr ""
+
+#: patterns/multicolumn.php:16
+msgid "Why shop with us"
+msgstr ""
+
+#: patterns/multicolumn.php:23
+msgid "First point"
+msgstr ""
+
+#: patterns/multicolumn.php:26
+msgid "Describe a reason to choose your store, such as how products are made or sourced."
+msgstr ""
+
+#: patterns/multicolumn.php:33
+msgid "Second point"
+msgstr ""
+
+#: patterns/multicolumn.php:36
+msgid "Explain how ordering works for your customers, for example delivery or collection options."
+msgstr ""
+
+#: patterns/multicolumn.php:43
+msgid "Third point"
+msgstr ""
+
+#: patterns/multicolumn.php:46
+msgid "Tell customers how to reach you and what kind of help they can expect."
 msgstr ""
 
 #: patterns/no-results.php:3
@@ -103,39 +272,69 @@ msgstr ""
 msgid "Nothing was found here."
 msgstr ""
 
+#: patterns/rich-text.php:3
+msgctxt "Pattern title"
+msgid "Rich text"
+msgstr ""
+
+#: patterns/rich-text.php:7
+msgctxt "Pattern description"
+msgid "A centred heading and paragraph at reading width, with an optional button."
+msgstr ""
+
+#: patterns/rich-text.php:16
+msgid "Talk about your brand"
+msgstr ""
+
+#: patterns/rich-text.php:19
+msgid "Share what makes your store different. A few clear sentences are enough to set the tone for everything below."
+msgstr ""
+
 #: theme.json
+#: styles/ink.json
+#: styles/linen.json
 msgctxt "Color name"
 msgid "Base"
 msgstr ""
 
 #: theme.json
+#: styles/ink.json
+#: styles/linen.json
 msgctxt "Color name"
 msgid "Base alt"
 msgstr ""
 
 #: theme.json
+#: styles/ink.json
+#: styles/linen.json
 msgctxt "Color name"
 msgid "Contrast"
 msgstr ""
 
 #: theme.json
+#: styles/ink.json
+#: styles/linen.json
 msgctxt "Color name"
 msgid "Contrast muted"
 msgstr ""
 
 #: theme.json
+#: styles/ink.json
+#: styles/linen.json
 msgctxt "Color name"
 msgid "Border"
 msgstr ""
 
 #: theme.json
+#: styles/ink.json
+#: styles/linen.json
 msgctxt "Color name"
 msgid "Sale"
 msgstr ""
 
 #: theme.json
 msgctxt "Font family name"
-msgid "System sans"
+msgid "Instrument Sans"
 msgstr ""
 
 #: theme.json
@@ -211,4 +410,14 @@ msgstr ""
 #: theme.json
 msgctxt "Template part name"
 msgid "Footer"
+msgstr ""
+
+#: styles/ink.json
+msgctxt "Style variation name"
+msgid "Ink"
+msgstr ""
+
+#: styles/linen.json
+msgctxt "Style variation name"
+msgid "Linen"
 msgstr ""

@@ -13,3 +13,9 @@
 .wc-block-product:hover .wc-block-components-product-image img {
 	transform: scale(1.03);
 }
+
+/* Overrides a Base contract class: quieter, spaced-out announcement text. Colours stay on the tokens. */
+.albor-announcement {
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+}

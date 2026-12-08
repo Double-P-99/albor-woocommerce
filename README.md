@@ -8,7 +8,7 @@ A foundation for building bespoke, premium WooCommerce storefronts on native Wor
 
 WooCommerce remains the commerce engine. Production sites need only the theme ZIPs: no Node, Docker or build step.
 
-**Status:** 0.1.0, Phase 0 (foundation). See [ROADMAP.md](ROADMAP.md).
+**Status:** 0.2.0, Phase 1 (design system and global storefront). See [ROADMAP.md](ROADMAP.md).
 
 ## Quick start
 
@@ -20,7 +20,7 @@ npx playwright install chromium
 npm run env:start     # http://localhost:8888  (admin / password — local only)
 npm run demo:init
 npm run test:e2e
-npm run package       # dist/albor-0.1.0.zip, dist/albor-client-starter-0.1.0.zip
+npm run package       # dist/albor-0.2.0.zip, dist/albor-client-starter-0.2.0.zip
 ```
 
 ## Documentation

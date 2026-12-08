@@ -46,13 +46,28 @@
 			]
 		},
 		"typography": {
-			"fluid": true,
+			"fluid": {
+				"minViewportWidth": "375px",
+				"maxViewportWidth": "1440px"
+			},
 			"defaultFontSizes": false,
 			"fontFamilies": [
 				{
 					"slug": "sans",
-					"name": "System sans",
-					"fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif"
+					"name": "Instrument Sans",
+					"fontFamily": "\"Instrument Sans\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Instrument Sans",
+							"fontStyle": "normal",
+							"fontWeight": "400 700",
+							"fontStretch": "75% 100%",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/InstrumentSans.woff2"
+							]
+						}
+					]
 				},
 				{
 					"slug": "serif",
@@ -105,7 +120,7 @@
 					"name": "Huge",
 					"size": "3.75rem",
 					"fluid": {
-						"min": "2.5rem",
+						"min": "2.25rem",
 						"max": "3.75rem"
 					}
 				}
@@ -258,7 +273,7 @@
 		"blocks": {
 			"core/site-title": {
 				"typography": {
-					"fontSize": "var(--wp--preset--font-size--large)",
+					"fontSize": "clamp(1rem, 0.75rem + 1vw, 1.5rem)",
 					"fontWeight": "600",
 					"letterSpacing": "0.12em",
 					"textTransform": "uppercase"

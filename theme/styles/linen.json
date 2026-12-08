@@ -1,0 +1,61 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.0/theme.json",
+	"version": 3,
+	"title": "Linen",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "base",
+					"name": "Base",
+					"color": "#F5F0E8"
+				},
+				{
+					"slug": "base-2",
+					"name": "Base alt",
+					"color": "#EBE4D8"
+				},
+				{
+					"slug": "contrast",
+					"name": "Contrast",
+					"color": "#2B2521"
+				},
+				{
+					"slug": "contrast-2",
+					"name": "Contrast muted",
+					"color": "#5F564D"
+				},
+				{
+					"slug": "border",
+					"name": "Border",
+					"color": "#D9CFC0"
+				},
+				{
+					"slug": "sale",
+					"name": "Sale",
+					"color": "#9A2B1F"
+				}
+			]
+		}
+	},
+	"styles": {
+		"elements": {
+			"heading": {
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--serif)",
+					"fontWeight": "400",
+					"letterSpacing": "0"
+				}
+			}
+		},
+		"blocks": {
+			"core/site-title": {
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--serif)",
+					"fontWeight": "400",
+					"letterSpacing": "0.08em"
+				}
+			}
+		}
+	}
+}

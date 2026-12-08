@@ -13,8 +13,12 @@ export default defineConfig( {
 		baseURL: process.env.WP_BASE_URL ?? 'http://localhost:8888',
 		trace: 'retain-on-failure',
 	},
+	// 375 and 1440 run everything. 768 and 1024 run only the smoke checks: layout breakpoints are
+	// what changes there, and repeating axe/editor runs would double the slow Windows runtime.
 	projects: [
 		{ name: 'desktop-1440', use: { ...devices[ 'Desktop Chrome' ], viewport: { width: 1440, height: 900 } } },
 		{ name: 'mobile-375', use: { ...devices[ 'Desktop Chrome' ], viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true } },
+		{ name: 'tablet-768', testMatch: /smoke\.spec\.ts/, use: { ...devices[ 'Desktop Chrome' ], viewport: { width: 768, height: 1024 }, hasTouch: true } },
+		{ name: 'laptop-1024', testMatch: /smoke\.spec\.ts/, use: { ...devices[ 'Desktop Chrome' ], viewport: { width: 1024, height: 768 } } },
 	],
 } );
