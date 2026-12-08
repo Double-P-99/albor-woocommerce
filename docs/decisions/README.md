@@ -12,3 +12,4 @@ One decision per file. Status is Accepted unless stated. To change a decision, a
 | [0006](0006-customization-contract.md) | Public customization contract and semantic versioning for ALBOR Base |
 | [0007](0007-explicit-header-blocks.md) | Header commerce blocks are explicit; WooCommerce block hooks are filtered |
 | [0008](0008-tooling-choices.md) | Tooling: PHPCS in container, adm-zip packaging, system fonts, no JS build step yet |
+| [0009](0009-quality-tooling.md) | Quality tooling: axe WCAG A/AA scan in E2E, viewports 375/768/1024/1440, stylelint |

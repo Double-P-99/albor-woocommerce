@@ -1,0 +1,41 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.0/theme.json",
+	"version": 3,
+	"title": "Ink",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "base",
+					"name": "Base",
+					"color": "#161514"
+				},
+				{
+					"slug": "base-2",
+					"name": "Base alt",
+					"color": "#211F1D"
+				},
+				{
+					"slug": "contrast",
+					"name": "Contrast",
+					"color": "#F3F1EC"
+				},
+				{
+					"slug": "contrast-2",
+					"name": "Contrast muted",
+					"color": "#ADA9A2"
+				},
+				{
+					"slug": "border",
+					"name": "Border",
+					"color": "#3B3936"
+				},
+				{
+					"slug": "sale",
+					"name": "Sale",
+					"color": "#F08A80"
+				}
+			]
+		}
+	}
+}

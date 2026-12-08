@@ -36,6 +36,21 @@ function albor_enqueue_assets() {
 add_action( 'wp_enqueue_scripts', 'albor_enqueue_assets' );
 
 /**
+ * Opt-in sticky header. Applied to the header's Group block in the Site Editor (Styles panel);
+ * albor.css makes the enclosing template part sticky. Class `is-style-albor-sticky` is in the contract.
+ */
+function albor_register_block_styles() {
+	register_block_style(
+		'core/group',
+		array(
+			'name'  => 'albor-sticky',
+			'label' => __( 'Sticky header', 'albor' ),
+		)
+	);
+}
+add_action( 'init', 'albor_register_block_styles' );
+
+/**
  * ALBOR headers place the account and mini-cart blocks explicitly. WooCommerce would otherwise
  * auto-insert duplicates after core/navigation via the Block Hooks API, because it cannot see
  * blocks that live inside a referenced pattern.

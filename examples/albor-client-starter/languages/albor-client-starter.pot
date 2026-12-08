@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-06T22:42:14+00:00\n"
-"Project-Id-Version: ALBOR Client Starter 0.1.0\n"
+"POT-Creation-Date: 2026-12-07T03:04:38+00:00\n"
+"Project-Id-Version: ALBOR Client Starter 0.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/albor-client-starter\n"
 "X-Domain: albor-client-starter\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -29,15 +29,20 @@ msgctxt "Pattern title"
 msgid "Client header (centred)"
 msgstr ""
 
-#: patterns/header.php:17
+#: patterns/header.php:4
+msgctxt "Pattern description"
+msgid "Reuses the Base announcement bar and the albor-sticky block style around a centred brand header."
+msgstr ""
+
+#: patterns/header.php:19
 msgid "Search products"
 msgstr ""
 
-#: patterns/header.php:17
+#: patterns/header.php:19
 msgid "Search"
 msgstr ""
 
-#: patterns/header.php:27
+#: patterns/header.php:29
 msgctxt "navigation landmark label"
 msgid "Main"
 msgstr ""

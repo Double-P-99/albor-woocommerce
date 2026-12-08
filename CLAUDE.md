@@ -15,7 +15,7 @@ Shopify Dawn is a visual/functional reference only: never copy, port or translat
 
 ## Current phase
 
-Phase 0 (foundation) is delivered and awaiting owner review. **Do not start Phase 1 work without explicit approval from the project owner.**
+Phase 1 (design system and global storefront) was approved by the owner on 2026-12-06 and is in progress on branch `phase-1-design-system`. **Do not start Phase 2 without explicit approval.**
 See `ROADMAP.md`.
 
 ## Layout

@@ -2,7 +2,7 @@
 Theme Name: ALBOR Client Starter
 Description: Example child theme showing how a bespoke client storefront is built on ALBOR Base without modifying it.
 Template: albor
-Version: 0.1.0
+Version: 0.2.0
 Requires at least: 7.0
 Tested up to: 7.1
 Requires PHP: 8.1
@@ -10,3 +10,5 @@ License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: albor-client-starter
 */
+
+/* Tested against ALBOR Base 0.2.0 (customization contract 0.2). */

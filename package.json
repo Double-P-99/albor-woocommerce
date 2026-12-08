@@ -1,6 +1,6 @@
 {
 	"name": "albor-woocommerce",
-	"version": "0.1.0",
+	"version": "0.2.0",
 	"private": true,
 	"description": "ALBOR — premium WooCommerce block theme (development repository).",
 	"license": "GPL-2.0-or-later",
@@ -15,16 +15,37 @@
 		"env:destroy": "wp-env destroy",
 		"wp": "wp-env run cli wp",
 		"demo:init": "wp-env run cli wp eval-file wp-content/albor-dev/scripts/demo-init.php",
-		"lint": "npm run lint:php",
+		"lint": "npm run lint:php && npm run lint:css",
 		"lint:php": "wp-env run cli --env-cwd=wp-content/albor-dev composer lint",
+		"lint:css": "stylelint \"theme/assets/css/**/*.css\" \"examples/albor-client-starter/assets/css/**/*.css\"",
 		"composer": "wp-env run cli --env-cwd=wp-content/albor-dev composer",
 		"test:e2e": "node scripts/e2e.mjs",
 		"test": "npm run lint && npm run test:e2e",
 		"package": "node scripts/package.mjs theme albor && node scripts/package.mjs examples/albor-client-starter albor-client-starter"
 	},
 	"devDependencies": {
+		"@axe-core/playwright": "4.14.0",
 		"@playwright/test": "1.65.2",
 		"@wordpress/env": "12.3.0",
-		"adm-zip": "0.6.1"
+		"adm-zip": "0.6.1",
+		"stylelint": "17.16.0",
+		"stylelint-config-standard": "40.0.0"
+	},
+	"stylelint": {
+		"extends": "stylelint-config-standard",
+		"rules": {
+			"selector-class-pattern": [
+				"^[a-z][a-z0-9]*(-[a-z0-9]+)*(__[a-z0-9]+(-[a-z0-9]+)*)?(--[a-z0-9]+(-[a-z0-9]+)*)?$",
+				{
+					"message": "Expected class to be kebab-case or BEM (block__element--modifier)"
+				}
+			],
+			"custom-property-pattern": [
+				"^[a-z][a-z0-9]*(-{1,2}[a-z0-9]+)*$",
+				{
+					"message": "Expected custom property to be kebab-case (WordPress -- segments allowed)"
+				}
+			]
+		}
 	}
 }

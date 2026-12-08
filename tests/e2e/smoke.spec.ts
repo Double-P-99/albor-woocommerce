@@ -26,9 +26,57 @@ test( 'homepage renders the storefront shell', async ( { page } ) => {
 	await expect( page.locator( '.wp-block-woocommerce-customer-account' ) ).toHaveCount( 1 );
 	// Header must not overflow the viewport (375px regression).
 	expect( await page.evaluate( () => document.documentElement.scrollWidth <= window.innerWidth ) ).toBe( true );
+	// Phase 1 shell: announcement bar (Base pattern, reused by the child) and category list.
+	await expect( page.locator( '.albor-announcement' ) ).toHaveCount( 1 );
+	await expect( page.getByRole( 'heading', { name: 'Shop by category' } ) ).toBeVisible();
+	// Site title stays on one line at every viewport (375px wrap regression). Inline links get one rect per line.
+	const titleLines = await page.locator( 'header .wp-block-site-title a' ).first().evaluate( ( el ) => el.getClientRects().length );
+	expect( titleLines ).toBe( 1 );
 	// Featured products from the demo store.
 	await expect( page.locator( 'main .wc-block-product' ).first() ).toBeVisible();
 	expect( errors ).toEqual( [] );
+} );
+
+test( 'dropdown navigation works with the keyboard', async ( { page } ) => {
+	test.skip( ( page.viewportSize()?.width ?? 0 ) < 600, 'Below 600px the menu lives in the overlay (covered below).' );
+	await page.goto( '/' );
+	const nav = page.getByRole( 'navigation', { name: 'Main' } );
+	const toggle = nav.getByRole( 'button', { name: 'Collections submenu' } );
+	const first = nav.getByRole( 'link', { name: 'Apparel' } );
+
+	await toggle.focus();
+	await page.keyboard.press( 'Enter' );
+	await expect( toggle ).toHaveAttribute( 'aria-expanded', 'true' );
+	await expect( first ).toBeVisible();
+
+	await page.keyboard.press( 'Tab' );
+	await expect( first ).toBeFocused();
+	await page.keyboard.press( 'Escape' );
+	await expect( toggle ).toHaveAttribute( 'aria-expanded', 'false' );
+	await expect( toggle ).toBeFocused();
+} );
+
+test( 'mobile menu overlay follows the theme palette', async ( { page } ) => {
+	test.skip( ( page.viewportSize()?.width ?? 0 ) >= 600, 'Overlay menu is used below 600px only.' );
+	await page.goto( '/' );
+	await page.getByRole( 'button', { name: 'Open menu' } ).first().click();
+	const overlay = page.locator( '.wp-block-navigation__responsive-container.is-menu-open' ).first();
+	await expect( overlay ).toBeVisible();
+	await expect( overlay.getByRole( 'link', { name: 'Apparel' } ) ).toBeVisible();
+	const colours = await overlay.evaluate( ( el ) => {
+		const probe = ( v: string ) => {
+			const d = document.createElement( 'div' );
+			d.style.color = `var(${ v })`;
+			document.body.append( d );
+			const c = getComputedStyle( d ).color;
+			d.remove();
+			return c;
+		};
+		const cs = getComputedStyle( el );
+		return { bg: cs.backgroundColor, fg: cs.color, base: probe( '--wp--preset--color--base' ), contrast: probe( '--wp--preset--color--contrast' ) };
+	} );
+	expect( colours.bg ).toBe( colours.base );
+	expect( colours.fg ).toBe( colours.contrast );
 } );
 
 test( 'shop lists demo products and leads to a product page', async ( { page } ) => {
@@ -65,6 +113,8 @@ test( 'base theme homepage uses ALBOR Base patterns @base', async ( { page } ) =
 	await page.goto( '/' );
 	await expect( page.getByRole( 'link', { name: 'Shop all' } ) ).toBeVisible();
 	await expect( page.locator( 'link#albor-client-starter-css' ) ).toHaveCount( 0 );
+	// Base bundles Instrument Sans locally.
+	expect( await page.evaluate( () => [ ...document.fonts ].some( ( f ) => f.family.includes( 'Instrument Sans' ) ) ) ).toBe( true );
 } );
 
 test( 'child theme overrides tokens, header, homepage and CSS without breaking the parent @child', async ( { page } ) => {
@@ -86,4 +136,10 @@ test( 'child theme overrides tokens, header, homepage and CSS without breaking t
 	await expect( page.getByRole( 'link', { name: 'Discover the collection' } ) ).toBeVisible();
 	await expect( page.getByRole( 'link', { name: 'Shop all' } ) ).toHaveCount( 0 );
 	await expect( page.getByRole( 'heading', { name: 'Featured products' } ) ).toBeVisible();
+	// Redefining fontFamilies drops the parent's bundled font (contract: Fonts).
+	expect( await page.evaluate( () => [ ...document.fonts ].some( ( f ) => f.family.includes( 'Instrument Sans' ) ) ) ).toBe( false );
+	// Sticky block style on the child's header group pins the header template part.
+	expect( await page.locator( 'header.wp-block-template-part' ).first().evaluate( ( el ) => getComputedStyle( el ).position ) ).toBe( 'sticky' );
+	// Child CSS overrides a Base contract class.
+	expect( await page.locator( '.albor-announcement' ).evaluate( ( el ) => getComputedStyle( el ).textTransform ) ).toBe( 'uppercase' );
 } );
